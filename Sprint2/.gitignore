@@ -1,0 +1,46 @@
+# Eclipse / IDE files
+.settings/
+.classpath
+.project
+.vscode/
+
+# Maven target folder (compiled classes, packaged jars)
+target/
+
+# Compiled class files
+*.class
+
+# Generated sources (Maven / annotation processors)
+target/generated-sources/
+target/generated-test-sources/
+
+# Test output
+*.log
+*.tmp
+
+# Maven wrapper (if present)
+.mvn/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IntelliJ (if you ever use it)
+.idea/
+*.iml
+
+# Ignore Eclipse specific project files
+*.launch
+
+# Ignore temporary files
+*.swp
+*.bak
+
+# Keep your source and resources
+!src/main/java/
+!src/main/resources/
+!src/test/java/
+!src/test/resources/
+
+# Keep your POM file
+!pom.xml
