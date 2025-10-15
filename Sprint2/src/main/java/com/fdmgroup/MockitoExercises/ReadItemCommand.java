@@ -1,0 +1,7 @@
+package com.fdmgroup.MockitoExercises;
+
+import java.util.List;
+
+public interface ReadItemCommand {
+	List<Book> readAll(); 
+}
