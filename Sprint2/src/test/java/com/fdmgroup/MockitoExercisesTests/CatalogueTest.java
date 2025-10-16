@@ -96,7 +96,7 @@ class CatalogueTest {
 		Book mockBook = mock(Book.class);
 
 		when(mockBook.getISBN()).thenReturn("12345");
-		when(mockWriteItemCommand.getItem(mockBook.getISBN())).thenReturn(mockBook);
+		when(mockReadItemCommand.getItem(mockBook.getISBN())).thenReturn(mockBook);
 		
 		Book book = catalogue.getBook(mockBook.getISBN());
 		

@@ -47,7 +47,7 @@ public class Catalogue{
 	}
 
 	public Book getBook(String isbn) {
-		return writeItemCommand.getItem(isbn);
+		return readItemCommand.getItem(isbn);
 	}
 
 	public void deleteBook(Book book) {
