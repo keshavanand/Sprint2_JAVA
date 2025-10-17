@@ -40,8 +40,8 @@ public class Catalogue{
 		writeItemCommand.insertItem(book);
 	}
 
-	public void addBooks(List<Book> Books) {
-		for(Book book: Books) {
+	public void addBooks(List<Book> books) {
+		for(Book book: books) {
 			writeItemCommand.insertItem(book);
 		}
 	}
