@@ -8,6 +8,7 @@ public class SafetyDepositBoxService {
 	private static SafetyDepositBoxService safetDepositBoxService;
 	private List<SafetyDepositBox> safetyDepositBoxes;
 	private static int numberOfSafetyDepositBox;
+	public static int threadWaitCounter;//flag used to count how many times threads was kept waiting
 	
 	private SafetyDepositBoxService(){
 		safetyDepositBoxes = new ArrayList<>();
@@ -36,8 +37,9 @@ public class SafetyDepositBoxService {
 		
 		while(!safetyDepositBoxOptional.isPresent() && safetyDepositBoxes.size()>=numberOfSafetyDepositBox) {
 			try {
-				System.out.println("No box available and limit of "+numberOfSafetyDepositBox+" boxes is reached,"
+				System.out.println(Thread.currentThread().getName()+" No box available and limit of "+numberOfSafetyDepositBox+" boxes is reached,"
 						+ "waiting for a box to be available");
+				threadWaitCounter++;
 				wait();
 				safetyDepositBoxOptional = safetDepositBoxService.getReleasedSafetyDepositBox();
 			} catch (InterruptedException e) {
