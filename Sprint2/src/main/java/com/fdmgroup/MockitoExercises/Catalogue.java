@@ -32,8 +32,7 @@ public class Catalogue{
 	}
 	
 	public List<Book> getAllBooks(){
-		books = readItemCommand.readAll();
-		return books;
+		return readItemCommand.readAll();
 	}
 
 	public void addBook(Book book) {
