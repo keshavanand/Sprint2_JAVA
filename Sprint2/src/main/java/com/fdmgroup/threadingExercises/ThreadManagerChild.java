@@ -6,8 +6,7 @@ public class ThreadManagerChild extends ThreadManager {
 		for (int i =0; i<number;i++) {
 			Thread thread = new Thread(()->{
 				System.out.println(Thread.currentThread().getName()+" child is running");
-			});
-			thread.setName("thread"+i);
+			},"Thread-"+i);
 			
 			threads.add(thread);
 		}

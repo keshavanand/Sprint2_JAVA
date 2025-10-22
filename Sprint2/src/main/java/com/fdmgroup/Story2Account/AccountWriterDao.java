@@ -4,6 +4,6 @@ public interface AccountWriterDao {
 
 	void deleteAccount(Account account);
 
-	Account createAccount(Account account);
+	Account createAccount();
 
 }

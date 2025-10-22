@@ -12,6 +12,7 @@ class SafetyDepositBoxServiceTests {
 	void setUp() throws Exception {
 		SafetyDepositBoxService.setNumberOfSafetyDepositBox(2);
 		safetyDepositBoxService = SafetyDepositBoxService.getInstance();
+		safetyDepositBoxService.threadWaitCounter = 0;//countlatch
 	}
 
 	@Test
