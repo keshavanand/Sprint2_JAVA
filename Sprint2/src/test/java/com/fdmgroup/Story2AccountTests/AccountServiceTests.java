@@ -23,13 +23,13 @@ class AccountServiceTests {
 	private AccountReaderDao mockAccountReaderDao;
 	private AccountWriterDao mockAccountWriterDao;
 	private List<Account> accounts = new ArrayList<>();
-	
+	private Account mockAccount1;
 	@BeforeEach
 	void setUp() {
 		mockAccountReaderDao = mock(AccountReaderDao.class);
 		mockAccountWriterDao = mock(AccountWriterDao.class);
 		
-		Account mockAccount1 = mock(Account.class);
+		mockAccount1 = mock(Account.class);
 		Account mockAccount2 = mock(Account.class);
 		
 		accounts.add(mockAccount1);
@@ -60,11 +60,19 @@ class AccountServiceTests {
 	
 	@Test
 	void createAccountMethodOfAccountServiceImp_calls_thecreateAccountMethodOfAccountWriteDao_PassingSameAccount_whenCalled() {
-		Account account = mock(Account.class);
 		
-		accountService.createAccount(account);
+		accountService.createAccount();
 		
-		verify(mockAccountWriterDao,times(1)).createAccount(account);
+		verify(mockAccountWriterDao,times(1)).createAccount();
+	}
+	@Test
+	void createAccountMethodOfAccountServiceImp_getTheSameObjectReturned_whatever_theAccountWriterDaoReturns() {
+		
+		when(mockAccountWriterDao.createAccount()).thenReturn(mockAccount1);
+		Account account = accountService.createAccount();
+
+		assertSame(mockAccount1, account);
+		
 	}
 
 }

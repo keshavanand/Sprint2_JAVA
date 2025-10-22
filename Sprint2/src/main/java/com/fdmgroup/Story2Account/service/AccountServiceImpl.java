@@ -38,8 +38,8 @@ public class AccountServiceImpl implements AccountService{
 	}
 
 	@Override
-	public Account createAccount(Account account) {
-		return accountWriterDao.createAccount(account);
+	public Account createAccount() {
+		return accountWriterDao.createAccount();
 	}
 
 	@Override
